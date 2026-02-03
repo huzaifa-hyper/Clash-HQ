@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  arena-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arena-agent:latest
+    container_name: arena-agent-prod
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/arena.db
+      - LOG_LEVEL=INFO
+    ports:
+      - "8000:8000"  # API
+      - "9090:9090"  # Prometheus Metrics
+    restart: unless-stopped

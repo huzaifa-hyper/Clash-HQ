@@ -1,0 +1,19 @@
+# Arena Agent Production Configuration
+blockchain:
+  rpc_url: "https://rpc.monad.xyz"
+  chain_id: 201
+  contract_address: "0x..."  # Replace with deployed contract address
+  private_key: "${PRIVATE_KEY}"
+
+economics:
+  entry_fee: 1.0
+  winner_payout: 1.8
+  arena_fee: 0.2
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  metrics_port: 9090
+
+database:
+  path: "arena.db"
